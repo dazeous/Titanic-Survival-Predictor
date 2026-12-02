@@ -18,7 +18,7 @@ with img_box:
             'age': age,
             'pclass': pclass
         }
-        backend_url = os.getenv("BACKEND_URL")
+        backend_url = ''
         response = requests.post(url=f"{backend_url}/predict", json=passenger, timeout=30)
         if response.status_code == 200:
             data = response.json()
