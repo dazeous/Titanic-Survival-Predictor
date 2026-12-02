@@ -18,7 +18,7 @@ with img_box:
             'age': age,
             'pclass': pclass
         }
-        backend_url = ''
+        backend_url = 'https://titanic-survival-predictor-wd6w.onrender.com'
         response = requests.post(url=f"{backend_url}/predict", json=passenger, timeout=30)
         if response.status_code == 200:
             data = response.json()
