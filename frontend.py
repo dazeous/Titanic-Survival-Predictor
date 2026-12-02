@@ -18,9 +18,7 @@ with img_box:
             'age': age,
             'pclass': pclass
         }
-        backend_url = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
-        if not backend_url.startswith(("http://", "https://")):
-            backend_url = f"https://{backend_url}"
+        backend_url = os.getenv("BACKEND_URL")
         response = requests.post(url=f"{backend_url}/predict", json=passenger, timeout=30)
         if response.status_code == 200:
             data = response.json()
